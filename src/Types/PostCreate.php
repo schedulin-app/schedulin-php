@@ -47,7 +47,7 @@ class PostCreate extends JsonSerializableType
     public ?PostCreateThumbnail $thumbnail;
 
     /**
-     * @var ?array<string, mixed> $platformConfiguration
+     * @var ?array<string, mixed> $platformConfiguration Platform-specific settings (see GET /v0/platforms). The caption is the top-level `caption`: `platformConfiguration.caption` is rejected (400).
      */
     #[JsonProperty('platformConfiguration'), ArrayType(['string' => 'mixed'])]
     public ?array $platformConfiguration;
