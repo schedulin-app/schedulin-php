@@ -89,6 +89,24 @@ class PostMedia extends JsonSerializableType
     public DateTime $updatedAt;
 
     /**
+     * @var ?string $caption This photo's own caption in this post (Facebook photos, Pinterest carousel slides, Reddit gallery images); null when none.
+     */
+    #[JsonProperty('caption')]
+    public ?string $caption;
+
+    /**
+     * @var ?PostMediaThumbnail $thumbnail This video's own cover image in this post (set with `media[].thumbnail_url`): a library image with a ready-to-fetch `url`. null when none; the post-level `thumbnail` is then the first video's cover.
+     */
+    #[JsonProperty('thumbnail')]
+    public ?PostMediaThumbnail $thumbnail;
+
+    /**
+     * @var ?int $thumbnailTimestampMs The frame used as this video's cover, in ms from the start (set with `media[].thumbnail_timestamp_ms`); null when none.
+     */
+    #[JsonProperty('thumbnailTimestampMs')]
+    public ?int $thumbnailTimestampMs;
+
+    /**
      * @param array{
      *   id: string,
      *   url: string,
@@ -103,6 +121,9 @@ class PostMedia extends JsonSerializableType
      *   alt?: ?string,
      *   thumbnailUrl?: ?string,
      *   tags?: ?array<PostMediaTagsItem>,
+     *   caption?: ?string,
+     *   thumbnail?: ?PostMediaThumbnail,
+     *   thumbnailTimestampMs?: ?int,
      * } $values
      */
     public function __construct(
@@ -121,6 +142,9 @@ class PostMedia extends JsonSerializableType
         $this->tags = $values['tags'] ?? null;
         $this->createdAt = $values['createdAt'];
         $this->updatedAt = $values['updatedAt'];
+        $this->caption = $values['caption'] ?? null;
+        $this->thumbnail = $values['thumbnail'] ?? null;
+        $this->thumbnailTimestampMs = $values['thumbnailTimestampMs'] ?? null;
     }
 
     /**

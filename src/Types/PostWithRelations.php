@@ -155,6 +155,12 @@ class PostWithRelations extends JsonSerializableType
     public array $parts;
 
     /**
+     * @var array<string> $warnings Non-fatal issues from publishing (e.g. a cover the platform rejected, a first comment that failed); empty when none.
+     */
+    #[JsonProperty('warnings'), ArrayType(['string'])]
+    public array $warnings;
+
+    /**
      * @param array{
      *   id: string,
      *   caption: string,
@@ -167,6 +173,7 @@ class PostWithRelations extends JsonSerializableType
      *   media: array<PostMedia>,
      *   tags: array<Tag>,
      *   parts: array<PostThreadPart>,
+     *   warnings: array<string>,
      *   externalId?: ?string,
      *   approvalRequestedAt?: ?DateTime,
      *   approvalRequestedBy?: ?string,
@@ -209,6 +216,7 @@ class PostWithRelations extends JsonSerializableType
         $this->thumbnail = $values['thumbnail'] ?? null;
         $this->tags = $values['tags'];
         $this->parts = $values['parts'];
+        $this->warnings = $values['warnings'];
     }
 
     /**
