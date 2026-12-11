@@ -4728,3 +4728,91 @@ $client->analytics->topPosts(
 </dl>
 </details>
 
+<details><summary><code>$client-&gt;analytics-&gt;snapshots($request) -> ?SnapshotsAnalyticsResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Every metrics snapshot collected for the workspace's posts, oldest first, across all posts in one feed. Use it to sync analytics instead of fetching each post's series: page with `nextCursor` while `hasMore`, save the last `nextCursor`, and pass it on your next sync to get only snapshots collected since. Start from `collectedAfter` (or the beginning) the first time. Snapshots appear once they are 5 minutes old. Posts are polled on a schedule that slows as they age, so syncing more than hourly gains little.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```php
+$client->analytics->snapshots(
+    new SnapshotsAnalyticsRequest([]),
+);
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**$collectedAfter:** `?string` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**$cursor:** `?string` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**$limit:** `?int` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**$platforms:** `?string` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**$socialAccountIds:** `?string` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+

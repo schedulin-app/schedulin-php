@@ -5,7 +5,7 @@
   "generatorConfig": {
     "namespace": "Schedulin"
   },
-  "originGitCommit": "3da921a54f2e2a442d055291fcc477a3483dcf66",
+  "originGitCommit": "351ff050a17f19179a96b33ccb1158f6f3d9df8c",
   "originGitCommitIsDirty": false,
   "invokedBy": "ci",
   "ciProvider": "github"

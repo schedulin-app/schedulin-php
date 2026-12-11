@@ -17,6 +17,8 @@ use Schedulin\Analytics\Requests\PlatformBreakdownAnalyticsRequest;
 use Schedulin\Analytics\Types\PlatformBreakdownAnalyticsResponse;
 use Schedulin\Analytics\Requests\TopPostsAnalyticsRequest;
 use Schedulin\Analytics\Types\TopPostsAnalyticsResponse;
+use Schedulin\Analytics\Requests\SnapshotsAnalyticsRequest;
+use Schedulin\Analytics\Types\SnapshotsAnalyticsResponse;
 
 class AnalyticsClient
 {
@@ -251,6 +253,78 @@ class AnalyticsClient
                     return null;
                 }
                 return TopPostsAnalyticsResponse::fromJson($json);
+            }
+        } catch (JsonException $e) {
+            throw new SchedulinException(message: "Failed to deserialize response: {$e->getMessage()}", previous: $e);
+        } catch (ClientExceptionInterface $e) {
+            throw new SchedulinException(message: $e->getMessage(), previous: $e);
+        }
+        throw new SchedulinApiException(
+            message: 'API request failed',
+            statusCode: $statusCode,
+            body: $response->getBody()->getContents(),
+        );
+    }
+
+    /**
+     * Every metrics snapshot collected for the workspace's posts, oldest first, across all posts in one feed. Use it to sync analytics instead of fetching each post's series: page with `nextCursor` while `hasMore`, save the last `nextCursor`, and pass it on your next sync to get only snapshots collected since. Start from `collectedAfter` (or the beginning) the first time. Snapshots appear once they are 5 minutes old. Posts are polled on a schedule that slows as they age, so syncing more than hourly gains little.
+     *
+     * Example:
+     * ```php
+     * $client->analytics->snapshots(
+     *     new SnapshotsAnalyticsRequest([]),
+     * );
+     * ```
+     *
+     * @param SnapshotsAnalyticsRequest $request
+     * @param ?array{
+     *   baseUrl?: string,
+     *   maxRetries?: int,
+     *   timeout?: float,
+     *   headers?: array<string, string>,
+     *   queryParameters?: array<string, mixed>,
+     *   bodyProperties?: array<string, mixed>,
+     * } $options
+     * @return ?SnapshotsAnalyticsResponse
+     * @throws SchedulinException
+     * @throws SchedulinApiException
+     */
+    public function snapshots(SnapshotsAnalyticsRequest $request = new SnapshotsAnalyticsRequest(), ?array $options = null): ?SnapshotsAnalyticsResponse
+    {
+        $options = array_merge($this->options, $options ?? []);
+        $query = [];
+        if ($request->collectedAfter != null) {
+            $query['collectedAfter'] = $request->collectedAfter;
+        }
+        if ($request->cursor != null) {
+            $query['cursor'] = $request->cursor;
+        }
+        if ($request->limit != null) {
+            $query['limit'] = $request->limit;
+        }
+        if ($request->platforms != null) {
+            $query['platforms'] = $request->platforms;
+        }
+        if ($request->socialAccountIds != null) {
+            $query['socialAccountIds'] = $request->socialAccountIds;
+        }
+        try {
+            $response = $this->client->sendRequest(
+                new JsonApiRequest(
+                    baseUrl: $options['baseUrl'] ?? $this->client->options['baseUrl'] ?? Environments::Default_->value,
+                    path: "v0/analytics/snapshots",
+                    method: HttpMethod::GET,
+                    query: $query,
+                ),
+                $options,
+            );
+            $statusCode = $response->getStatusCode();
+            if ($statusCode >= 200 && $statusCode < 400) {
+                $json = $response->getBody()->getContents();
+                if (empty($json)) {
+                    return null;
+                }
+                return SnapshotsAnalyticsResponse::fromJson($json);
             }
         } catch (JsonException $e) {
             throw new SchedulinException(message: "Failed to deserialize response: {$e->getMessage()}", previous: $e);
