@@ -15,6 +15,7 @@ use Schedulin\Profiles\ProfilesClient;
 use Schedulin\Ideas\IdeasClient;
 use Schedulin\Workspace\WorkspaceClient;
 use Schedulin\Analytics\AnalyticsClient;
+use Schedulin\Comments\CommentsClient;
 use Psr\Http\Client\ClientInterface;
 use Schedulin\Core\Client\RawClient;
 
@@ -86,6 +87,11 @@ class SchedulinClient
     public AnalyticsClient $analytics;
 
     /**
+     * @var CommentsClient $comments
+     */
+    public CommentsClient $comments;
+
+    /**
      * @var array{
      *   baseUrl?: string,
      *   client?: ClientInterface,
@@ -145,5 +151,6 @@ class SchedulinClient
         $this->ideas = new IdeasClient($this->client, $this->options);
         $this->workspace = new WorkspaceClient($this->client, $this->options);
         $this->analytics = new AnalyticsClient($this->client, $this->options);
+        $this->comments = new CommentsClient($this->client, $this->options);
     }
 }

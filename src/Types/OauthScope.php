@@ -14,6 +14,8 @@ enum OauthScope: string
     case MediaRead = "media:read";
     case MediaWrite = "media:write";
     case AnalyticsRead = "analytics:read";
+    case CommentsRead = "comments:read";
+    case CommentsWrite = "comments:write";
     case OrgRead = "org:read";
     case AiRead = "ai:read";
     case AiWrite = "ai:write";
