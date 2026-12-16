@@ -545,7 +545,7 @@ $client->posts->analyticsSummary(
 <dl>
 <dd>
 
-Retrieve time series analytics metrics for a post
+Retrieve time series analytics metrics for a post, oldest first. A point is stored when a fetch finds the metrics changed, so each point's totals hold until the next one; the post's `analyticsLastFetchedAt` is when they were last confirmed.
 </dd>
 </dl>
 </dd>
@@ -4740,7 +4740,7 @@ $client->analytics->topPosts(
 <dl>
 <dd>
 
-Every metrics snapshot collected for the workspace's posts, oldest first, across all posts in one feed. Use it to sync analytics instead of fetching each post's series: page with `nextCursor` while `hasMore`, save the last `nextCursor`, and pass it on your next sync to get only snapshots collected since. Start from `collectedAfter` (or the beginning) the first time. Snapshots appear once they are 5 minutes old. Posts are polled on a schedule that slows as they age, so syncing more than hourly gains little.
+Every metrics snapshot collected for the workspace's posts, oldest first, across all posts in one feed. Use it to sync analytics instead of fetching each post's series: page with `nextCursor` while `hasMore`, save the last `nextCursor`, and pass it on your next sync to get only snapshots collected since. Start from `collectedAfter` (or the beginning) the first time. Snapshots appear once they are 5 minutes old. A snapshot is stored only when a post's metrics changed since its previous one, so a post's totals hold from one snapshot to its next. Posts are polled on a schedule that slows as they age, so syncing more than hourly gains little.
 </dd>
 </dl>
 </dd>
