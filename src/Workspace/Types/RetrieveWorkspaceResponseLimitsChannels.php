@@ -8,7 +8,7 @@ use Schedulin\Core\Json\JsonProperty;
 class RetrieveWorkspaceResponseLimitsChannels extends JsonSerializableType
 {
     /**
-     * @var int $used Connected channels counting toward the limit
+     * @var int $used Connected channels counting toward the limit, across every workspace on the same subscription
      */
     #[JsonProperty('used')]
     public int $used;
